@@ -1,49 +1,28 @@
 package ua.valerii.kneu;
 
-import java.util.Date;
-
 public class Main {
     public static void main(String[] args) {
-        // Створення страв меню
-        MenuItem pizza = new MenuItem(1L, "Піца Маргарита", 250.0);
-        MenuItem salad = new MenuItem(2L, "Салат Цезар", 180.0);
-        MenuItem coffee = new MenuItem(3L, "Кава Еспресо", 50.0);
+        System.out.println("--- Формування замовлень з Декоратором ---");
 
-        // Створення адміністратора
-        Administrator admin = new Administrator(1L, "Олена", "Коваленко", "Менеджер залу");
+        // звичайна піца
+        Product normalPizza = new MenuItem(1L, "Піца Маргарита", 250.0);
+        // піца з подвійним сиром
+        Product cheesePizza = new ExtraCheeseDecorator(new MenuItem(2L, "Піца Маргарита", 250.0));
+        // кава з сиропом
+        Product syrupCoffee = new SyrupDecorator(new MenuItem(3L, "Кава Еспресо", 50.0));
+        // дивна піца з подвійним сиром і сиропом
+        Product syrupCheesePizza = new SyrupDecorator(new ExtraCheeseDecorator(new MenuItem(4L, "Піца Маргарита", 250.0)));
 
-        // Створення клієнта
-        Customer customer = new Customer(1L, "Олексій", "Петренко", "alex@gmail.com", "+380501234567");
+        System.out.println("Страва 1: " + normalPizza.getName());
+        System.out.println("Вартість: " + normalPizza.getPrice() + " грн\n");
 
-        // Створення замовлення (загальна сума замовлення 250 + 180 + 50 = 480)
-        Order order = new Order(1L, 480.0, new Date());
+        System.out.println("Страва 2: " + cheesePizza.getName());
+        System.out.println("Вартість: " + cheesePizza.getPrice() + " грн\n");
 
-        // Додавання клієнта та адміністратора до замовлення
-        order.setCustomer(customer);
-        order.setAdministrator(admin);
+        System.out.println("Страва 3: " + syrupCoffee.getName());
+        System.out.println("Вартість: " + syrupCoffee.getPrice() + " грн\n");
 
-        // Додавання страв до замовлення
-        order.getMenuItems().add(pizza);
-        order.getMenuItems().add(salad);
-        order.getMenuItems().add(coffee);
-
-        // Додавання замовлення у список замовлень клієнта
-        customer.getOrders().add(order);
-
-        // Додавання замовлення у список замовлень якими керує адміністратор
-        admin.getOrders().add(order);
-
-        // Вивід інформації
-        System.out.println("\n--- Деталі замовлення №" + order.getId() + " ---");
-        System.out.println("Клієнт: " + customer.getFirstName() + " " + customer.getLastName());
-        System.out.println("Обробляє адміністратор: " + order.getAdministrator().getFirstName() + " "
-                + order.getAdministrator().getLastName() + " (" + order.getAdministrator().getPosition() + ")");
-
-        System.out.println("\nСписок страв:");
-        for (MenuItem item : order.getMenuItems()) {
-            System.out.println("- " + item.getName() + " (Ціна: " + item.getPrice() + " грн)");
-        }
-
-        System.out.println("\nРахунок до оплати: " + order.getTotalAmount() + " грн");
+        System.out.println("Страва 4: " + syrupCheesePizza.getName());
+        System.out.println("Вартість: " + syrupCheesePizza.getPrice() + " грн\n");
     }
 }

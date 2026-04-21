@@ -3,7 +3,7 @@ package ua.valerii.kneu;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MenuItem {
+public class MenuItem implements Product {
     private Long id;
     private String name;
     private double price;
@@ -27,6 +27,7 @@ public class MenuItem {
         this.id = id;
     }
 
+    @Override
     public String getName() {
         return name;
     }
@@ -35,6 +36,7 @@ public class MenuItem {
         this.name = name;
     }
 
+    @Override
     public double getPrice() {
         return price;
     }
