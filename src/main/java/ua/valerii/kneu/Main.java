@@ -50,5 +50,6 @@ public class Main {
         }
 
         System.out.println("\nРахунок до оплати: " + order.getTotalAmount() + " грн");
+        System.out.println("Рахунок створено: " + order.getOrderTime());
     }
 }
