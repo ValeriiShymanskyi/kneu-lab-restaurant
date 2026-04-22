@@ -6,27 +6,25 @@ import java.util.Set;
 
 public class Order {
     private Long id;
-    private double totalAmount; // Рахунок до оплати
     private Date orderTime;
     private Customer customer;
     private Administrator administrator; // Адміністратор, який підтвердив замовлення
 
-    private Set<MenuItem> menuItems = new HashSet<>(); // Страви в замовленні
+    private Set<Product> menuItems = new HashSet<>(); // Страви в замовленні
 
     public Order() {
     }
 
-    public Order(Long id, double totalAmount, Date orderTime) {
+    public Order(Long id, Date orderTime) {
         this.id = id;
-        this.totalAmount = totalAmount;
         this.orderTime = orderTime;
     }
 
-    public Set<MenuItem> getMenuItems() {
+    public Set<Product> getMenuItems() {
         return menuItems;
     }
 
-    public void setMenuItems(Set<MenuItem> menuItems) {
+    public void setMenuItems(Set<Product> menuItems) {
         this.menuItems = menuItems;
     }
 
@@ -55,11 +53,7 @@ public class Order {
     }
 
     public double getTotalAmount() {
-        return totalAmount;
-    }
-
-    public void setTotalAmount(double totalAmount) {
-        this.totalAmount = totalAmount;
+        return menuItems.stream().mapToDouble(Product::getPrice).sum();
     }
 
     public Date getOrderTime() {
@@ -74,7 +68,6 @@ public class Order {
     public String toString() {
         return "Order{" +
                 "id=" + id +
-                ", totalAmount=" + totalAmount +
                 ", orderTime=" + orderTime +
                 '}';
     }
