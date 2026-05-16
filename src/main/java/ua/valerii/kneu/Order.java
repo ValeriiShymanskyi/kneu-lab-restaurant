@@ -12,6 +12,8 @@ public class Order {
 
     private Set<Product> menuItems = new HashSet<>(); // Страви в замовленні
 
+    private PricingStrategy pricingStrategy = new RegularPricingStrategy();
+
     public Order() {
     }
 
@@ -52,16 +54,25 @@ public class Order {
         this.id = id;
     }
 
-    public double getTotalAmount() {
-        return menuItems.stream().mapToDouble(Product::getPrice).sum();
-    }
-
     public Date getOrderTime() {
         return orderTime;
     }
 
     public void setOrderTime(Date orderTime) {
         this.orderTime = orderTime;
+    }
+
+    public void setPricingStrategy(PricingStrategy pricingStrategy) {
+        this.pricingStrategy = pricingStrategy;
+    }
+
+    public double getTotalAmount() {
+        double rawTotal = 0.0;
+        for (Product item : menuItems) {
+            rawTotal += item.getPrice();
+        }
+
+        return pricingStrategy.calculateFinalPrice(rawTotal);
     }
 
     @Override

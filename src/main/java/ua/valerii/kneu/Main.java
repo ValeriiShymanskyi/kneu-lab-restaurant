@@ -49,7 +49,12 @@ public class Main {
             System.out.println("- " + item.getName() + " (Ціна: " + item.getPrice() + " грн)");
         }
 
-        System.out.println("\nРахунок до оплати: " + order.getTotalAmount() + " грн");
-        System.out.println("Рахунок створено: " + order.getOrderTime());
+        System.out.println("\nРахунок до оплати (без знижки): " + order.getTotalAmount() + " грн");
+
+        // встановлення strategy
+        order.setPricingStrategy(new SaleDayPricingStrategy());
+        System.out.println("Рахунок до оплати (знижка: 'День знижок'): " + order.getTotalAmount() + " грн");
+
+        System.out.println("\nРахунок створено: " + order.getOrderTime());
     }
 }
